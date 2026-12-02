@@ -143,9 +143,9 @@ are presently working at is "sitting-here.west".
 
 Step 0. Download x11vnc (see below) and have it available to run on
 far-away.east (on some linux distros it is as easy as "apt-get install
-x11vnc", "emerge x11vnc", etc.) Similarly, have a VNC viewer (e.g.
-vncviewer) ready to run on sitting-here.west. We recommend TightVNC
-Viewers (see also our SSVNC viewer.)
+x11vnc", "emerge x11vnc", "zypper install x11vnc", etc.) Similarly,
+have a VNC viewer (e.g. vncviewer) ready to run on sitting-here.west.
+We recommend TightVNC Viewers (see also our SSVNC viewer.)
 
 Step 1. By some means log in to far-away.east and get a command shell
 running there. You can use ssh, or even rlogin, telnet, or any other
