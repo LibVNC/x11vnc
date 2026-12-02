@@ -164,6 +164,28 @@ linux-libc-dev         (only needed for linux console rawfb support)
 Note that depending on your OS version the above names may have been
 changed and/or additional packages may be needed.
 
+For openSUSE the list seems to be:
+
+```
+gcc
+make
+glibc-devel
+libjpeg8-devel
+libX11-devel
+xorgproto-devel
+libXext-devel
+libXtst-devel
+libXdamage-devel
+libXfixes-devel
+libXrandr-devel
+libXinerama-devel
+libXss-devel
+zlib-devel
+libopenssl-devel
+libavahi-devel
+linux-glibc-devel      (only needed for linux console rawfb support)
+```
+
 For Redhat the list seems to be:
 
 ```
