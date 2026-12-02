@@ -71,12 +71,9 @@ AC_ARG_WITH(drm,
 if test "x$with_drm" != "xno"; then
 	AC_CHECK_FUNCS([drm], HAVE_LIBC_DRM="true")
 	if test -z "$HAVE_LIBC_DRM"; then
-		AC_CHECK_LIB(drm, drmModeGetResources,
-			DRM_LIBS="-ldrm"
-			[AC_DEFINE(HAVE_LIBDRM) HAVE_LIBDRM="true"], ,)
-
-
-		CPPFLAGS="$saved_CPPFLAGS -I/usr/include/drm/"
+		PKG_CHECK_MODULES(DRM, [libdrm],
+			[AC_DEFINE(HAVE_LIBDRM) HAVE_LIBDRM="true"
+			CPPFLAGS="$CPPFLAGS $DRM_CFLAGS"], [:])
 	fi
 fi
 AC_SUBST(DRM_LIBS)
