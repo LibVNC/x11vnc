@@ -1539,6 +1539,8 @@ static void print_settings(int try_http, int bg, char *gui_str) {
 	    ? physical_keys_str : "null");
 	fprintf(stderr, " physkeysnap:%s\n", physical_keys_snapshot
 	    ? physical_keys_snapshot : "null");
+	fprintf(stderr, " keymaplock: %s\n", keymap_lock_file
+	    ? keymap_lock_file : "null");
 	fprintf(stderr, " xkbcompat:  %d\n", xkbcompat);
 	fprintf(stderr, " clearmods:  %d\n", clear_mods);
 	fprintf(stderr, " remap:      %s\n", remap_file ? remap_file
@@ -3282,9 +3284,11 @@ int main(int argc, char* argv[]) {
 			CHECK_ARGC
 			physical_keys_str = strdup(argv[++i]);
 			if (strcmp(physical_keys_str, "off")
-			    && strcmp(physical_keys_str, "chords")) {
+			    && strcmp(physical_keys_str, "chords")
+			    && strcmp(physical_keys_str, "always")) {
 				fprintf(stderr, "invalid -physical_keys arg: %s,"
-				    " must be \"off\" or \"chords\"\n", argv[i]);
+				    " must be \"off\", \"chords\" or \"always\"\n",
+				    argv[i]);
 				exit(1);
 			}
 			continue;
@@ -3292,6 +3296,11 @@ int main(int argc, char* argv[]) {
 		if (!strcmp(arg, "-physical_keys_snapshot")) {
 			CHECK_ARGC
 			physical_keys_snapshot = strdup(argv[++i]);
+			continue;
+		}
+		if (!strcmp(arg, "-keymap_lock")) {
+			CHECK_ARGC
+			keymap_lock_file = strdup(argv[++i]);
 			continue;
 		}
 		if (!strcmp(arg, "-clear_mods")) {
