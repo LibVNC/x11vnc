@@ -1535,6 +1535,10 @@ static void print_settings(int try_http, int bg, char *gui_str) {
 	fprintf(stderr, " sloppykeys: %d\n", sloppy_keys);
 	fprintf(stderr, " skip_dups:  %d\n", skip_duplicate_key_events);
 	fprintf(stderr, " addkeysyms: %d\n", add_keysyms);
+	fprintf(stderr, " physkeys:   %s\n", physical_keys_str
+	    ? physical_keys_str : "null");
+	fprintf(stderr, " physkeysnap:%s\n", physical_keys_snapshot
+	    ? physical_keys_snapshot : "null");
 	fprintf(stderr, " xkbcompat:  %d\n", xkbcompat);
 	fprintf(stderr, " clearmods:  %d\n", clear_mods);
 	fprintf(stderr, " remap:      %s\n", remap_file ? remap_file
@@ -3272,6 +3276,22 @@ int main(int argc, char* argv[]) {
 		}
 		if (!strcmp(arg, "-noadd_keysyms")) {
 			add_keysyms = 0;
+			continue;
+		}
+		if (!strcmp(arg, "-physical_keys")) {
+			CHECK_ARGC
+			physical_keys_str = strdup(argv[++i]);
+			if (strcmp(physical_keys_str, "off")
+			    && strcmp(physical_keys_str, "chords")) {
+				fprintf(stderr, "invalid -physical_keys arg: %s,"
+				    " must be \"off\" or \"chords\"\n", argv[i]);
+				exit(1);
+			}
+			continue;
+		}
+		if (!strcmp(arg, "-physical_keys_snapshot")) {
+			CHECK_ARGC
+			physical_keys_snapshot = strdup(argv[++i]);
 			continue;
 		}
 		if (!strcmp(arg, "-clear_mods")) {

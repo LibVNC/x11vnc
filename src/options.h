@@ -313,6 +313,8 @@ extern int skip_duplicate_key_events;
 extern char *skip_keycodes;
 extern int sloppy_keys;
 extern int add_keysyms;
+extern char *physical_keys_str;
+extern char *physical_keys_snapshot;
 
 extern char *remap_file;
 extern char *pointer_remap;
