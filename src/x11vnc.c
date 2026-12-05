@@ -1541,6 +1541,8 @@ static void print_settings(int try_http, int bg, char *gui_str) {
 	    ? physical_keys_snapshot : "null");
 	fprintf(stderr, " keymaplock: %s\n", keymap_lock_file
 	    ? keymap_lock_file : "null");
+	fprintf(stderr, " physkeysrec:%s\n", physical_keys_record
+	    ? physical_keys_record : "null");
 	fprintf(stderr, " xkbcompat:  %d\n", xkbcompat);
 	fprintf(stderr, " clearmods:  %d\n", clear_mods);
 	fprintf(stderr, " remap:      %s\n", remap_file ? remap_file
@@ -3301,6 +3303,11 @@ int main(int argc, char* argv[]) {
 		if (!strcmp(arg, "-keymap_lock")) {
 			CHECK_ARGC
 			keymap_lock_file = strdup(argv[++i]);
+			continue;
+		}
+		if (!strcmp(arg, "-physical_keys_record")) {
+			CHECK_ARGC
+			physical_keys_record = strdup(argv[++i]);
 			continue;
 		}
 		if (!strcmp(arg, "-clear_mods")) {

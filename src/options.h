@@ -316,6 +316,7 @@ extern int add_keysyms;
 extern char *physical_keys_str;
 extern char *physical_keys_snapshot;
 extern char *keymap_lock_file;
+extern char *physical_keys_record;
 
 extern char *remap_file;
 extern char *pointer_remap;

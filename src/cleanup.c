@@ -210,6 +210,7 @@ void clean_up_exit(int ret) {
 	}
 
 	/* X keyboard cleanups */
+	physkeys_cleanup(dpy);
 	delete_added_keycodes(0);
 
 	/* remove all created XInput2 devices */
@@ -588,6 +589,7 @@ static void interrupted (int sig) {
 	}
 
 	/* X keyboard cleanups */
+	physkeys_cleanup(dpy);
 	delete_added_keycodes(0);
 
 	/* remove all created XInput2 devices */

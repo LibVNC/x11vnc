@@ -3627,18 +3627,21 @@ case), else x11vnc puts the character into a second
 group of that key and locks that group for the one
 press.  While physical keys are on, x11vnc sends each
 key event inside a server grab that leaves group 1
-locked.
+locked.  The second groups are removed again when the
+last client leaves and when x11vnc exits.
 .IP
 A key goes by keysym when its first group was empty
 in the starting keymap, has changed since, or holds a
 keysym added by \fB-add_keysyms\fR; modifiers and keysyms
 that \fB-remap\fR changes always go by keysym.  The repeats
 and the release of a key go the way its press went.
-Physical keys need \fB-xkb\fR mode, the XKEYBOARD extension
-with evdev keycodes, and none of \fB-threads\fR, \fB-multiptr\fR
-and \fB-nomodtweak\fR; otherwise x11vnc logs that they are
-off.  If this option is not given, the env. var
-X11VNC_PHYSICAL_KEYS=mode is used.  Default: off
+Keys a client still holds when it leaves are
+released.  Physical keys need \fB-xkb\fR mode, the
+XKEYBOARD extension with evdev keycodes, and none of
+\fB-threads\fR, \fB-multiptr\fR and \fB-nomodtweak\fR; otherwise x11vnc
+logs that they are off.  If this option is not given,
+the env. var X11VNC_PHYSICAL_KEYS=mode is used.
+Default: off
 .PP
 \fB-physical_keys_snapshot\fR \fIfile\fR
 .IP
@@ -3658,12 +3661,29 @@ A lock file shared with other programs that change
 the keymap, e.g. a script that types with xdotool and
 holds an flock(2) on the file meanwhile.  x11vnc
 takes the lock without waiting before it fills a
-second group for \fB-physical_keys\fR always; while another
-program holds it, the character goes by keysym.
-x11vnc creates the file if it is missing.  Without it
-x11vnc takes no lock.  If this option is not given,
-the env. var X11VNC_KEYMAP_LOCK=file is used (an
-empty option turns it off).
+second group for \fB-physical_keys\fR always or removes the
+second groups again; while another program holds it,
+the character goes by keysym and the removal waits
+for the next cleanup.  x11vnc creates the file if it
+is missing.  Without it x11vnc takes no lock.  If
+this option is not given, the env. var
+X11VNC_KEYMAP_LOCK=file is used (an empty option
+turns it off).
+.PP
+\fB-physical_keys_record\fR \fIfile\fR
+.IP
+For \fB-physical_keys\fR always: x11vnc writes the keys
+whose second group it filled to this file before each
+change, and at startup, in any mode, removes the
+second groups that an x11vnc that was killed recorded
+there, where they still hold what it put there.
+x11vnc replaces the file through a new file
+"file.pid" beside it, so put it in a directory other
+users cannot write to.  Without it, the second groups
+of an x11vnc that was killed stay in the keymap.  If
+this option is not given, the env. var
+X11VNC_PHYSICAL_KEYS_RECORD=file is used (an empty
+option turns it off).
 .PP
 \fB-clear_mods\fR
 .IP
