@@ -842,6 +842,9 @@ void client_gone(rfbClientPtr client) {
 	if (no_autorepeat && client_count == 0) {
 		autorepeat(1, 0);
 	}
+	if (client_count == 0) {
+		physkeys_cleanup(dpy);
+	}
 	if (use_solid_bg && client_count == 0) {
 		solid_bg(1);
 	}

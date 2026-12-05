@@ -58,5 +58,8 @@ extern void get_allowed_input(rfbClientPtr client, allowed_input_t *input);
 extern double typing_rate(double time_window, int *repeating);
 extern int skip_cr_when_scaling(char *mode);
 extern void keyboard(rfbBool down, rfbKeySym keysym, rfbClientPtr client);
+extern int physkeys_mode;
+extern void physkeys_register(rfbScreenInfoPtr screen);
+extern void physkeys_cleanup(Display *dpy);
 
 #endif /* _X11VNC_KEYBOARD_H */

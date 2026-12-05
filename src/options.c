@@ -407,6 +407,10 @@ int sloppy_keys = 0;
 #define ADDKEYSYMS 1
 #endif
 int add_keysyms = ADDKEYSYMS;	/* automatically add keysyms to X server */
+char *physical_keys_str = NULL;	/* -physical_keys */
+char *physical_keys_snapshot = NULL;	/* -physical_keys_snapshot */
+char *keymap_lock_file = NULL;	/* -keymap_lock */
+char *physical_keys_record = NULL;	/* -physical_keys_record */
 
 char *remap_file = NULL;	/* -remap */
 char *pointer_remap = NULL;
