@@ -63,6 +63,7 @@ so, delete this exception statement from your version.
 #include "pm.h"
 #include "xi2_devices.h"
 
+#include <limits.h>
 #include <rfb/rfbclient.h>
 
 void set_greyscale_colormap(void);
@@ -1989,7 +1990,11 @@ if (db) fprintf(stderr, "initialize_raw_fb reset\n");
 		*q2 = '\0';
 	}
 	/* @WxHxB */
-	if (sscanf(q, "@%dx%dx%d", &w, &h, &b) != 3) {
+	if (sscanf(q, "@%dx%dx%d", &w, &h, &b) != 3 ||
+	    (raw_fb_bytes_per_line && b >= 8 &&
+	     (w <= 0 || h <= 0 || raw_fb_offset < 0 ||
+	      raw_fb_bytes_per_line < (long long)w * b / 8 ||
+	      raw_fb_bytes_per_line > (INT_MAX - raw_fb_offset) / h))) {
 		rfbLogEnable(1);
 		rfbLog("invalid rawfb str: %s\n", str);
 		clean_up_exit(1);
@@ -2203,6 +2208,8 @@ if (db) fprintf(stderr, "initialize_raw_fb reset\n");
 
 		if (raw_fb_native_bpp < 8) {
 			size = w*h*raw_fb_native_bpp/8 + raw_fb_offset;
+		} else if (raw_fb_bytes_per_line) {
+			size = raw_fb_bytes_per_line*h + raw_fb_offset;
 		} else if (xform24to32) {
 			size = w*h*24/8 + raw_fb_offset;
 		} else if (raw_fb_virt_x != 0 && raw_fb_virt_y != 0) {
@@ -2415,8 +2422,9 @@ if (db) fprintf(stderr, "initialize_raw_fb reset\n");
 #endif
 	}
 
-	raw_fb_image->bytes_per_line = dpy_x * b/8;
-	raw_fb = (char *) malloc((size_t)dpy_y * dpy_x * b/8);
+	/* Keep main_fb packed like the scanline and fullscreen images. */
+	raw_fb_image->bytes_per_line = (size_t)dpy_x * b/8;
+	raw_fb = (char *) malloc((size_t)dpy_y * raw_fb_image->bytes_per_line);
 	raw_fb_image->data = raw_fb;
 	raw_fb_image->format = ZPixmap;
 	raw_fb_image->width  = dpy_x;
@@ -2489,7 +2497,17 @@ if (db) fprintf(stderr, "initialize_raw_fb reset\n");
 	if (clipshift || raw_fb_native_bpp < 8) {
 		memset(raw_fb, 0xff, (size_t)dpy_y * raw_fb_image->bytes_per_line);
 	} else if (raw_fb_addr && ! xform24to32) {
-		memcpy(raw_fb, raw_fb_addr + raw_fb_offset, (size_t)dpy_y * raw_fb_image->bytes_per_line);
+		const char *src = raw_fb_addr + raw_fb_offset;
+		int bpl = raw_fb_image->bytes_per_line;
+
+		if (raw_fb_bytes_per_line == bpl) {
+			memcpy(raw_fb, src, (size_t)dpy_y * bpl);
+		} else {
+			for (i = 0; i < dpy_y; i++) {
+				memcpy(raw_fb + (size_t)i * bpl,
+				    src + (size_t)i * raw_fb_bytes_per_line, bpl);
+			}
+		}
 	} else {
 		memset(raw_fb, 0xff, (size_t)dpy_y * raw_fb_image->bytes_per_line);
 	}
