@@ -203,14 +203,22 @@ char *console_guess(char *str, int *fd) {
 #if HAVE_LINUX_FB_H
 #if HAVE_SYS_IOCTL_H
 		struct fb_var_screeninfo var_info;
+		struct fb_fix_screeninfo fix_info;
 		int d = open(file, O_RDWR);
 		if (d >= 0) {
-			int w, h, b;
+			int w, h, b, bpl;
 			unsigned long rm = 0, gm = 0, bm = 0;
-			if (ioctl(d, FBIOGET_VSCREENINFO, &var_info) != -1) {
+			if (ioctl(d, FBIOGET_VSCREENINFO, &var_info) == -1) {
+				perror("ioctl(FBIOGET_VSCREENINFO)");
+				close(d);
+			} else if (ioctl(d, FBIOGET_FSCREENINFO, &fix_info) == -1) {
+				perror("ioctl(FBIOGET_FSCREENINFO)");
+				close(d);
+			} else {
 				w = (int) var_info.xres;
 				h = (int) var_info.yres;
 				b = (int) var_info.bits_per_pixel;
+				bpl = (int) fix_info.line_length;
 
 				rm = (1 << var_info.red.length)   - 1;
 				gm = (1 << var_info.green.length) - 1;
@@ -235,12 +243,9 @@ char *console_guess(char *str, int *fd) {
 				
 				/* @66666x66666x32:0xffffffff:... */
 				atparms = (char *) malloc(200);
-				sprintf(atparms, "%dx%dx%d:%lx/%lx/%lx",
-				    w, h, b, rm, gm, bm);
+				sprintf(atparms, "%dx%dx%d-%d:%lx/%lx/%lx",
+				    w, h, b, bpl, rm, gm, bm);
 				*fd = d;
-			} else {
-				perror("ioctl");
-				close(d);
 			}
 		} else {
 			rfbLog("could not open: %s\n", file);
