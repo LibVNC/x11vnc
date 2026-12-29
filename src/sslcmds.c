@@ -713,12 +713,12 @@ void sslEncKey(char *path, int mode) {
 
 		tca = (char *) malloc(2*strlen(cdir)+strlen(program_name)+1000);
 
-		sprintf(tca, "find '%s' | egrep '/(CA|tmp|clients)$|"
+		sprintf(tca, "find '%s' | grep -E '/(CA|tmp|clients)$|"
 		    "\\.(crt|pem|key|req)$' | grep -v CA/newcerts", cdir);
 
 		if (!strcasecmp(path, "ALL")) {
 			/* ugh.. */
-			strcat(tca, " | egrep -v 'private/cakey.pem|"
+			strcat(tca, " | grep -E -v 'private/cakey.pem|"
 			    "(CA|tmp|clients)$' | xargs -n1 ");
 			strcat(tca, program_name);
 			strcat(tca, " -ssldir '");

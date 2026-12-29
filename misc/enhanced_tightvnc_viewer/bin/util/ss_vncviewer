@@ -220,7 +220,7 @@ fi
 if [ "X$1" = "X-viewerflavor" ]; then
 	# special case, try to guess which viewer:
 	#
-	if echo "$VNCVIEWERCMD" | egrep -i '^(xmessage|sleep )' > /dev/null; then
+	if echo "$VNCVIEWERCMD" | grep -E -i '^(xmessage|sleep )' > /dev/null; then
 		echo "unknown"
 		exit 0
 	fi
@@ -333,7 +333,7 @@ done
 # maxconn is something we added to stunnel, this disables it:
 if [ "X$SS_VNCVIEWER_NO_MAXCONN" != "X" ]; then
 	STUNNEL_EXTRA_OPTS=`echo "$STUNNEL_EXTRA_OPTS" | sed -e 's/maxconn/#maxconn/'`
-elif echo "$VNCVIEWERCMD" | egrep -i '^(xmessage|sleep )' > /dev/null; then
+elif echo "$VNCVIEWERCMD" | grep -E -i '^(xmessage|sleep )' > /dev/null; then
 	STUNNEL_EXTRA_OPTS=`echo "$STUNNEL_EXTRA_OPTS" | sed -e 's/maxconn/#maxconn/'`
 elif [ "X$reverse" != "X" ]; then
 	STUNNEL_EXTRA_OPTS=`echo "$STUNNEL_EXTRA_OPTS" | sed -e 's/maxconn/#maxconn/'`
@@ -372,7 +372,7 @@ if [ "X$reverse" != "X" ]; then
 		# check proxy usage under reverse connection:
 		if [ "X$use_ssh" = "X" -a "X$use_sshssl" = "X" ]; then
 			echo ""
-			if echo "$proxy" | egrep -i "(repeater|vencrypt)://" > /dev/null; then
+			if echo "$proxy" | grep -E -i "(repeater|vencrypt)://" > /dev/null; then
 				:
 			else
 				echo "*Warning*: SSL -listen and a Web proxy does not make sense."
@@ -401,7 +401,7 @@ orig="$1"
 shift
 
 dL="-L"
-if uname -sr | egrep 'SunOS 5\.[5-8]' > /dev/null; then
+if uname -sr | grep -E 'SunOS 5\.[5-8]' > /dev/null; then
 	dL="-h"
 fi
 
@@ -467,7 +467,7 @@ mytmp() {
 }
 
 # set up special case of ultravnc single click III mode:
-if echo "$proxy" | egrep "^sslrepeater://" > /dev/null; then
+if echo "$proxy" | grep -E "^sslrepeater://" > /dev/null; then
 	pstr=`echo "$proxy" | sed -e 's,sslrepeater://,,'`
 	pstr1=`echo "$pstr" | sed -e 's/+.*$//'`
 	pstr2=`echo "$pstr" | sed -e 's/^[^+]*+//'`
@@ -477,7 +477,7 @@ if echo "$proxy" | egrep "^sslrepeater://" > /dev/null; then
 	echo "reset: SSVNC_REPEATER=$SSVNC_REPEATER orig=$orig proxy=''"
 	proxy=""
 fi
-if echo "$proxy" | egrep "vencrypt://" > /dev/null; then
+if echo "$proxy" | grep -E "vencrypt://" > /dev/null; then
 	vtmp="/tmp/ss_handshake${RANDOM}.$$.txt"
 	vtmp=`mytmp "$vtmp"`
 	SSVNC_PREDIGESTED_HANDSHAKE="$vtmp"
@@ -722,11 +722,11 @@ fi
 # try to find an open listening port via netstat(1):
 inuse=""
 if uname | grep Linux > /dev/null; then
-	inuse=`netstat -ant | egrep 'LISTEN|WAIT|ESTABLISH|CLOSE' | awk '{print $4}' | sed 's/^.*://'`
+	inuse=`netstat -ant | grep -E 'LISTEN|WAIT|ESTABLISH|CLOSE' | awk '{print $4}' | sed 's/^.*://'`
 elif uname | grep SunOS > /dev/null; then
-	inuse=`netstat -an -f inet -P tcp | egrep 'LISTEN|WAIT|ESTABLISH|CLOSE' | awk '{print $1}' | sed 's/^.*\.//'`
-elif uname | egrep -i 'bsd|darwin' > /dev/null; then
-	inuse=`netstat -ant -f inet | egrep 'LISTEN|WAIT|ESTABLISH|CLOSE' | awk '{print $4}' | sed 's/^.*\.//'`
+	inuse=`netstat -an -f inet -P tcp | grep -E 'LISTEN|WAIT|ESTABLISH|CLOSE' | awk '{print $1}' | sed 's/^.*\.//'`
+elif uname | grep -E -i 'bsd|darwin' > /dev/null; then
+	inuse=`netstat -ant -f inet | grep -E 'LISTEN|WAIT|ESTABLISH|CLOSE' | awk '{print $4}' | sed 's/^.*\.//'`
 # add others...
 fi
 
@@ -863,7 +863,7 @@ if echo "$0" | grep vncip > /dev/null; then
 	VNCVIEWERCMD="$VNCIPCMD"
 fi
 
-if echo "$VNCVIEWERCMD" | egrep -i '^(xmessage|sleep )' > /dev/null; then
+if echo "$VNCVIEWERCMD" | grep -E -i '^(xmessage|sleep )' > /dev/null; then
 	:
 elif [ "X$VNCVIEWERCMD_EXTRA_OPTS" != "X" ]; then
 	VNCVIEWERCMD="$VNCVIEWERCMD $VNCVIEWERCMD_EXTRA_OPTS"
@@ -2514,7 +2514,7 @@ if [ "X$use_ssh" = "X1" ]; then
 		proxynew=""
 		for part in `echo "$proxy" | tr ',' ' '`
 		do
-			if echo "$part" | egrep -i '^vencrypt://' > /dev/null; then
+			if echo "$part" | grep -E -i '^vencrypt://' > /dev/null; then
 				ssh_vencrypt_proxy=$part
 			else
 				if [ "X$proxynew" = "X" ]; then
@@ -2531,7 +2531,7 @@ if [ "X$use_ssh" = "X1" ]; then
 	# note that user must supply http:// for web proxy in SSH and SSH+SSL.
 	# No xxxx:// implies ssh server+port.
 	#
-	if echo "$proxy" | egrep '(http|https|socks|socks4|socks5)://' > /dev/null; then
+	if echo "$proxy" | grep -E '(http|https|socks|socks4|socks5)://' > /dev/null; then
 		# Handle Web or SOCKS proxy(ies) for the initial connect.
 		Kecho host=$host
 		Kecho port=$port
@@ -2543,7 +2543,7 @@ if [ "X$use_ssh" = "X1" ]; then
 			Kecho proxy_part=$part
 			if [ "X$part" = "X" ]; then
 				continue
-			elif echo "$part" | egrep -i '^(http|https|socks|socks4|socks5)://' > /dev/null; then
+			elif echo "$part" | grep -E -i '^(http|https|socks|socks4|socks5)://' > /dev/null; then
 				pproxy="$pproxy,$part"
 			else
 				if [ "X$sproxy1" = "X" ]; then
@@ -2719,9 +2719,9 @@ if [ "X$use_ssh" = "X1" ]; then
 
 	getport=""
 	teeport=""
-	if echo "$ssh_cmd" | egrep "(PORT=|P=) " > /dev/null; then
+	if echo "$ssh_cmd" | grep -E "(PORT=|P=) " > /dev/null; then
 		getport=1
-		if echo "$ssh_cmd" | egrep "P= " > /dev/null; then
+		if echo "$ssh_cmd" | grep -E "P= " > /dev/null; then
 			teeport=1
 		fi
 
@@ -2821,7 +2821,7 @@ if [ "X$use_ssh" = "X1" ]; then
 			if echo "$PORT" | grep '^[0-9][0-9]*$' > /dev/null; then
 				break
 			fi
-			vnss=`sed -e 's/\r//g' $tport $tport2 | egrep -i '^(New.* desktop is|A VNC server is already running).*:[0-9[0-9]*$' | head -n 1 | awk '{print $NF}'`
+			vnss=`sed -e 's/\r//g' $tport $tport2 | grep -E -i '^(New.* desktop is|A VNC server is already running).*:[0-9[0-9]*$' | head -n 1 | awk '{print $NF}'`
 			if [ "X$vnss" != "X" ]; then
 				PORT=`echo "$vnss" | awk -F: '{print $2}'`
 				if echo "$PORT" | grep '^[0-9][0-9]*$' > /dev/null; then
@@ -2830,7 +2830,7 @@ if [ "X$use_ssh" = "X1" ]; then
 					fi
 				fi
 				if echo "$PORT" | grep '^[0-9][0-9]*$' > /dev/null; then
-					vnss=`sed -e 's/\r//g' $tport | egrep -i '^(New.* desktop is|A VNC server is already running).*:[0-9[0-9]*$' | head -n 1`
+					vnss=`sed -e 's/\r//g' $tport | grep -E -i '^(New.* desktop is|A VNC server is already running).*:[0-9[0-9]*$' | head -n 1`
 					echo "vncserver string: $vnss" 1>&2
 					break
 				fi
@@ -2842,7 +2842,7 @@ if [ "X$use_ssh" = "X1" ]; then
 		lh6=""
 		if [ "X$SSVNC_PORT_IPV6" != "X" ]; then
 			lh6=1
-		elif egrep 'Info: listening on IPv6 only|Info: listening only on IPv6' $tport > /dev/null; then
+		elif grep -E 'Info: listening on IPv6 only|Info: listening only on IPv6' $tport > /dev/null; then
 			lh6=1
 		fi
 		if [ "X$lh6" = "X1" ]; then
@@ -2900,9 +2900,9 @@ if [ "X$use_ssh" = "X1" ]; then
 		p=`expr $pmark + $c`
 		pout=`ps -p "$p" 2>/dev/null | grep -v '^[ 	]*PID' | sed -e 's/-L.*$//' -e 's/-x .*$//'`
 		if echo "$pout" | grep "ssh" > /dev/null; then
-			if echo "$pout" | egrep -i 'ssh.*(-add|-agent|-ask|-keygen|-argv0|vnc)' >/dev/null; then
+			if echo "$pout" | grep -E -i 'ssh.*(-add|-agent|-ask|-keygen|-argv0|vnc)' >/dev/null; then
 				:
-			elif echo "$pout" | egrep -i 'scp|sshd' >/dev/null; then
+			elif echo "$pout" | grep -E -i 'scp|sshd' >/dev/null; then
 				:
 			else
 				pssh=$p
@@ -3055,7 +3055,7 @@ if [ "X$proxy" != "X" ]; then
 	PPROXY_REMOVE=1; export PPROXY_REMOVE
 	pcode "$ptmp"
 	if [ "X$showcert" != "X1" -a "X$direct_connect" = "X" ]; then
-		if uname | egrep 'Darwin|SunOS' >/dev/null; then
+		if uname | grep -E 'Darwin|SunOS' >/dev/null; then
 			vout=`echo "$proxy" | grep -i vencrypt`
 			if [ "X$vout" != "X" -a "X$reverse" = "X1" ]; then
 				# need to exec for reverse vencrypt
@@ -3105,7 +3105,7 @@ if [ "X$showcert" = "X1" ]; then
 			if netstat -an -f inet -P tcp | grep LISTEN | grep "127.0.0.1.$use" > /dev/null; then
 				more_sleep=""
 			fi
-		elif uname | egrep -i 'bsd|darwin' > /dev/null; then
+		elif uname | grep -E -i 'bsd|darwin' > /dev/null; then
 			if netstat -ant -f inet | grep LISTEN | grep "127.0.0.1.$use" > /dev/null; then
 				more_sleep=""
 			fi
@@ -3489,7 +3489,7 @@ echo "Using this stunnel configuration:"
 echo ""
 cat "$tmp_cfg" | uniq
 echo ""
-if egrep -i '^[ 	]*(CApath|CAfile) =' "$tmp_cfg" > /dev/null ; then
+if grep -E -i '^[ 	]*(CApath|CAfile) =' "$tmp_cfg" > /dev/null ; then
 	:
 else
 	echo "** WARNING: THE STUNNEL CONFIG HAS NO SERVER CERTIFICATE SPECIFIED       **"

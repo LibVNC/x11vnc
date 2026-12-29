@@ -32,7 +32,7 @@ elif [ `uname` = "SunOS" -o `uname` = "OpenBSD" ]; then
 	m_arg="-ma"
 	r_arg="-m"
 	g_arg="^m"
-	s_cmd="ipcs $m_arg | egrep '  %ID  |CREATOR' | grep -v IPC.status"
+	s_cmd="ipcs $m_arg | grep -E '  %ID  |CREATOR' | grep -v IPC.status"
 	awkcut='{print $2, $9}'
 else
 	echo unsupported OS: `uname`
@@ -46,7 +46,7 @@ list() {
 	else
 		echo "All shm segments for $USER:"
 	fi
-	ipcs $m_arg | egrep "$l_arg"
+	ipcs $m_arg | grep -E "$l_arg"
 	echo
 }
 

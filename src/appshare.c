@@ -1710,7 +1710,7 @@ static void handle_shell(void) {
 				if (strstr(str, "!") == str) {
 					system(str+1);
 				} else if (!strcmp(str, "x11vnc") || !strcmp(str, "ps")) {
-					char *cmd = "ps -elf | egrep 'PID|x11vnc' | grep -v egrep";
+					char *cmd = "ps -elf | grep -E 'PID|x11vnc' | grep -v grep -E";
 					fprintf(stderr, "%s\n", cmd);
 					system(cmd);
 				} else {

@@ -1269,7 +1269,7 @@ Options:
                          if [ $debug = 1 ]; then
                                 echo "user: $user" 1>&2
                                 echo "pass: $pass" 1>&2
-                                env | egrep -i 'rfb|vnc' 1>&2
+                                env | grep -E -i 'rfb|vnc' 1>&2
                          fi
 
                          # Check if the password is valid.

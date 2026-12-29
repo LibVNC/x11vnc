@@ -1319,7 +1319,7 @@ debug=0
 if [ $debug = 1 ]; then
 echo "user: $user" 1>&2
 echo "pass: $pass" 1>&2
-env | egrep \fB-i\fR 'rfb|vnc' 1>&2
+env | grep -E \fB-i\fR 'rfb|vnc' 1>&2
 fi
 .IP
 # Check if the password is valid.
