@@ -4934,7 +4934,7 @@ two keycodes that correspond to the "<" keysym. Run something like
 this to see:
 
 ```
-xmodmap -pk | egrep -i 'KeyCode|less|greater'
+xmodmap -pk | grep -E -i 'KeyCode|less|greater'
 There are 4 KeySyms per KeyCode; KeyCodes range from 8 to 255.
     KeyCode     Keysym (Keysym) ...
      59         0x002c (comma)  0x003c (less)

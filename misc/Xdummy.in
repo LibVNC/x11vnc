@@ -529,7 +529,7 @@ fi
 if [ "X$debug" = "X1" -a "X$runit" != "X" ]; then
 	echo ""
 	echo "/usr/bin/env:"
-	env | egrep -v '^(LS_COLORS|TERMCAP)' | sort
+	env | grep -E -v '^(LS_COLORS|TERMCAP)' | sort
 	echo ""
 fi
 
@@ -1315,7 +1315,7 @@ if [ "X$debug" != "X" -o "X$runit" = "X" ]; then
 	if [ ! $runit ]; then
 		echo ""
 		echo "/usr/bin/env:"
-		env | egrep -v '^(LS_COLORS|TERMCAP)' | sort
+		env | grep -E -v '^(LS_COLORS|TERMCAP)' | sort
 		echo ""
 		echo "XDUMMY*:"
 		env | grep '^XDUMMY' | sort

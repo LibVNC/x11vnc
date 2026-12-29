@@ -1206,7 +1206,7 @@ void print_help(int mode) {
 "                         if [ $debug = 1 ]; then\n"
 "                         	echo \"user: $user\" 1>&2\n"
 "                         	echo \"pass: $pass\" 1>&2\n"
-"                         	env | egrep -i 'rfb|vnc' 1>&2\n"
+"                         	env | grep -E -i 'rfb|vnc' 1>&2\n"
 "                         fi\n"
 "                         \n"
 "                         # Check if the password is valid.\n"

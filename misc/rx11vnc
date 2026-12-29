@@ -69,7 +69,7 @@ if [ $tunnel ]; then
 	# much more kludgy for tunnelling:
 	tmp=/tmp/rx11vnc.$$
 	redir=""
-	used_ports=`netstat -an | egrep '(ESTABLISHED|LISTEN) *$' \
+	used_ports=`netstat -an | grep -E '(ESTABLISHED|LISTEN) *$' \
 	    | sed -e 's/^[ 	]*//'   -e 's/^tcp[ 	0-9][ 	0-9]*//' \
 	          -e 's/[ 	].*$//' -e 's/^.*[^0-9]//' | sort -nu`
 	for p in $tunnel_ports

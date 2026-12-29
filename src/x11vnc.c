@@ -942,7 +942,7 @@ void ssh_remote_tunnel(char *instr, int lport) {
 		char *psww = "ps wwwwwwaux";
 		char *ps = psef;
 		/* not portable... but it is really good to terminate the ssh when done. */
-		/* ps -ef | egrep 'ssh2.*-R.*5907:localhost:5900.*runge@celias.lbl.gov.*sleep 300' | grep -v grep | awk '{print $2}' */
+		/* ps -ef | grep -E 'ssh2.*-R.*5907:localhost:5900.*runge@celias.lbl.gov.*sleep 300' | grep -v grep | awk '{print $2}' */
 		if (strstr(UT.sysname, "Linux")) {
 			ps = psww;
 		} else if (strstr(UT.sysname, "BSD")) {
@@ -950,7 +950,7 @@ void ssh_remote_tunnel(char *instr, int lport) {
 		} else if (strstr(UT.sysname, "Darwin")) {
 			ps = psww;
 		}
-		sprintf(cmd, "env COLUMNS=256 %s | egrep '%s.*-R *%d:localhost:%d.*%s.*sleep *%d' | grep -v grep | awk '{print $2}'", ps, ssh, rport, lport, s, sleep);
+		sprintf(cmd, "env COLUMNS=256 %s | grep -E '%s.*-R *%d:localhost:%d.*%s.*sleep *%d' | grep -v grep | awk '{print $2}'", ps, ssh, rport, lport, s, sleep);
 		pipe = popen(cmd, "r");
 		if (pipe) {
 			while (fgets(line, 1024, pipe) != NULL) {

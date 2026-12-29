@@ -190,7 +190,7 @@ if [ "X$name" = "X" ]; then
 fi
 
 dL="-L"
-if uname -sr | egrep 'SunOS 5\.[5-8]' > /dev/null; then
+if uname -sr | grep -E 'SunOS 5\.[5-8]' > /dev/null; then
 	dL="-h"
 fi
 

@@ -51,7 +51,7 @@ get_xauthority_file() {
 		# very linux specific, and you likely need to tweak..
 		patt="X11R6.*/X.*-auth"
 		xauth=`ps wwwaux | grep "$patt" \
-			| egrep -v 'grep|Xprt' | head -1 \
+			| grep -E -v 'grep|Xprt' | head -1 \
 			| sed -e 's/^.*-auth//' | awk '{print $1}'` 
 
 		if [ "X$xauth" != "X" ]; then

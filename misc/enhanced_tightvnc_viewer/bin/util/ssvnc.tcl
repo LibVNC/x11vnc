@@ -11770,7 +11770,7 @@ set cmd(2) {
 				else
 					continue
 				fi
-				if ps $try | egrep vnc-helper > /dev/null; then
+				if ps $try | grep -E vnc-helper > /dev/null; then
 					:
 				else
 					if [ $db = 1 ]; then echo Found=$try; fi
